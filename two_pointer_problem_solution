@@ -1,0 +1,72 @@
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+       String[] input = {"ab@cd", "a!b#c", "xy$z"};
+       // List<String> result = new ArrayList<String>();
+       String[] result = new String[input.length];
+        for (String str : input) {
+            int i =0;
+            result[i]=reverseKeepSpecial(str);
+            i++;
+           // result.add(reverseKeepSpecial(str));
+        }
+        String s="a1b2c3";
+       //  "a3b2c1"
+        System.out.println(reverseKeepDigit(s));
+  for (String str : input) {
+          //  System.out.println(str);
+           // result.add(reverseKeepSpecial(str));
+        }
+
+        
+    }
+
+    public static String reverseKeepSpecial(String str) {
+        char[] arr = str.toCharArray();
+        int left = 0;
+        int right = arr.length - 1;
+
+        while (left < right) {
+
+            if (!Character.isLetter(arr[left])) {
+                left++;
+            } else if (!Character.isLetter(arr[right])) {
+                right--;
+            } else {
+                char temp = arr[left];
+                arr[left] = arr[right];
+                arr[right] = temp;
+                left++;
+                right--;
+            }
+        }
+
+        return new String(arr);
+    }
+    public static String reverseKeepDigit(String str) {
+        char[] arr = str.toCharArray();
+        int left = 0;
+        int right = arr.length - 1;
+
+        while (left < right) {
+
+            if (!Character.isDigit(arr[left])) {
+                left++;
+            } else if (!Character.isDigit(arr[right])) {
+                right--;
+            } else {
+                char temp = arr[left];
+                arr[left] = arr[right];
+                arr[right] = temp;
+                left++;
+                right--;
+            }
+        }
+
+        return new String(arr);
+    }
+}
